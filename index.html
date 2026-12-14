@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="default">
+  <main class="card">
+    <header class="top">
+      <h1 id="app-title">Weather</h1>
+      <div class="controls">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" data-lang="en" class="active" aria-pressed="true">EN</button>
+          <button type="button" data-lang="am" aria-pressed="false">አማ</button>
+        </div>
+        <div class="unit-toggle" role="group" aria-label="Temperature unit">
+          <button type="button" data-unit="c" class="active" aria-pressed="true">°C</button>
+          <button type="button" data-unit="f" aria-pressed="false">°F</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="search">
+      <input
+        type="text"
+        id="city-input"
+        placeholder="Search any city (Ethiopian cities suggested first)"
+        autocomplete="off"
+        role="combobox"
+        aria-expanded="false"
+        aria-controls="city-suggestions"
+        aria-autocomplete="list"
+      />
+      <button type="button" id="search-btn">Search</button>
+      <button type="button" id="locate-btn" aria-label="Use my location" title="Use my location">📍</button>
+      <div id="city-suggestions" class="suggestions" role="listbox" hidden></div>
+    </div>
+
+    <div id="recent" class="recent" aria-label="Recent searches"></div>
+
+    <div id="result" class="result" aria-live="polite">
+      <p class="empty">Search for a city or tap 📍 to see the weather where you are.</p>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
